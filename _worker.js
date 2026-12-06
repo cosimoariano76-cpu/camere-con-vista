@@ -1,4 +1,5 @@
 
+
 // Camere con vista – la community di App Utili PRO Gratis
 // © 2026 Cosimo Ariano. Tutti i diritti riservati.
 // Cloudflare Worker + database D1 (binding "DB") + segreto ADMIN_KEY.
