@@ -179,298 +179,330 @@ const FRONT = (
   "sto scorcio...\"></textarea>\n      <button id=\"sendBtn\" class=\"send-btn\" type=\"button\" onclick=\"inviaM" +
   "essaggio()\">Invia messaggio</button>\n    </div>\n    <div class=\"back-bottom-wrap\">\n      <button class=\"" +
   "back-camere-big\" type=\"button\" onclick=\"vaiHome()\"><span>←</span><span>Torna alle camere</span></button>\n" +
-  "    </div>\n  </div>\n</div>\n\n<footer>\n  © 2026 Cosimo Ariano – Camere con vista, la community di App Utili" +
-  " PRO Gratis. Tutti i diritti riservati.<br>\n  <a href=\"https://apputiliprogratis.pages.dev/\" target=\"_blan" +
-  "k\" rel=\"noopener\">← Torna alle App Utili PRO Gratis</a>\n</footer>\n\n<!-- INFO -->\n<div id=\"infoModal\" " +
-  "class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('infoModal')\">\n  <div class=\"modal-box" +
-  "\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onclick=\"chiudiModal('infoMo" +
-  "dal')\">✕</button>\n    <h2>ℹ️ Camere con vista</h2>\n    <p>È la community di App Utili PRO Gratis. Si entra " +
-  "in una Camera, ci si affaccia su una Vista e si apre uno Scorcio, cioè una discussione.</p>\n\n    <h3>🚫 Senza" +
-  " algoritmi</h3>\n    <p>Gli scorci sono in ordine di ultimo messaggio. Niente pubblicità, niente registrazione" +
-  ".</p>\n\n    <h3>📜 Regole</h3>\n    <ol>\n      <li>Rispetto: niente insulti o attacchi alle persone.</li>\n  " +
-  "    <li>Niente razzismo né incitamento all'odio.</li>\n      <li>Niente pornografia.</li>\n      <li>Niente da" +
-  "ti personali di privati: telefono, indirizzo di casa, dati di altre persone.</li>\n      <li>I messaggi non ad" +
-  "atti vengono cancellati.</li>\n    </ol>\n\n    <h3>🔒 Privacy</h3>\n    <p>Non ti chiediamo email né dati pers" +
-  "onali: scegli solo un nickname. I messaggi sono pubblici e li vedono tutti, quindi non scrivere dati personali" +
-  ". Se vuoi che un tuo messaggio sia cancellato, scrivimi in DM su TikTok.</p>\n\n    <h3>✍️ I tuoi messaggi</h3" +
-  ">\n    <p>Scrivendo accetti che siano visibili nella community. Restano tuoi.</p>\n\n    <h3>📲 Sul telefono, c" +
-  "ome un'app</h3>\n    <p>Su Android tocca \"Installa l'app\" in alto, se compare. Su iPhone tocca il tasto Cond" +
-  "ividi del browser e scegli \"Aggiungi alla schermata Home\".</p>\n\n    <p style=\"margin-top:14px; font-size:" +
-  "0.8rem; text-align:center; color:var(--muted);\">© 2026 Cosimo Ariano</p>\n  </div>\n</div>\n\n<!-- CONDIVIDI " +
-  "-->\n<div id=\"condividiModal\" class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('condivid" +
-  "iModal')\">\n  <div class=\"modal-box\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"C" +
-  "hiudi\" onclick=\"chiudiModal('condividiModal')\">✕</button>\n    <h2>📤 Condividi Camere con vista</h2>\n    <" +
-  "p>Fai conoscere questa community a un amico: è gratuita per tutti.</p>\n    <button type=\"button\" class=\"bt" +
-  "n-share-action share-native\" onclick=\"condividiNativo()\">📱 Condividi su Social / App del telefono</button>\n" +
-  "    <a id=\"btnWhatsApp\" href=\"#\" target=\"_blank\" rel=\"noopener\" class=\"btn-share-action share-wa\">💬 " +
-  "Condividi su WhatsApp</a>\n    <button type=\"button\" class=\"btn-share-action share-copy\" onclick=\"copiaLi" +
-  "nk()\">📋 Copia il link per incollarlo ovunque</button>\n    <div id=\"copyFeedback\" class=\"copy-feedback\">✅" +
-  " Link copiato! Ora puoi incollarlo dove vuoi.</div>\n  </div>\n</div>\n\n<!-- UTENTE -->\n<div id=\"userModal\"" +
-  " class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('userModal')\">\n  <div class=\"modal-bo" +
-  "x\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onclick=\"chiudiModal('userM" +
-  "odal')\">✕</button>\n    <h2 id=\"userTitle\">👤 Il tuo nome nella stanza</h2>\n    <div id=\"userFormWrap\">\n" +
-  "      <p class=\"hint\">Nessuna email. Scegli un nickname e un PIN di 4-12 caratteri: il PIN protegge il tuo n" +
-  "ickname, così nessuno può scrivere al posto tuo. Se lo dimentichi dovrai scegliere un altro nickname.</p>\n   " +
-  "   <label class=\"field-label\" for=\"nickInput\">Nickname</label>\n      <input id=\"nickInput\" class=\"fiel" +
-  "d\" type=\"text\" maxlength=\"20\" placeholder=\"Es. Marco_84\" autocomplete=\"off\" oninput=\"aggiornaCampoAd" +
-  "min()\">\n      <div id=\"pinWrap\">\n        <label class=\"field-label\" for=\"pinInput\">PIN</label>\n     " +
-  "   <input id=\"pinInput\" class=\"field\" type=\"password\" maxlength=\"12\" placeholder=\"4-12 caratteri\" au" +
-  "tocomplete=\"off\">\n      </div>\n      <div id=\"adminWrap\" style=\"display:none;\">\n        <label class=" +
-  "\"field-label\" for=\"adminInput\">Password amministratore</label>\n        <input id=\"adminInput\" class=\"f" +
-  "ield\" type=\"password\" placeholder=\"Password\" autocomplete=\"off\">\n      </div>\n      <div class=\"moda" +
-  "l-actions\">\n        <button class=\"btn-ghost\" type=\"button\" onclick=\"chiudiModal('userModal')\">Annulla" +
-  "</button>\n        <button id=\"enterBtn\" class=\"btn-primary\" type=\"button\" onclick=\"entra()\">Entra</bu" +
-  "tton>\n      </div>\n    </div>\n    <div id=\"userLoggedWrap\" style=\"display:none;\">\n      <p id=\"userLo" +
-  "ggedText\"></p>\n      <div class=\"modal-actions\">\n        <button class=\"btn-ghost\" type=\"button\" oncl" +
-  "ick=\"chiudiModal('userModal')\">Chiudi</button>\n        <button class=\"btn-primary\" type=\"button\" onclic" +
-  "k=\"esci()\">Esci</button>\n      </div>\n    </div>\n  </div>\n</div>\n\n<!-- NUOVO SCORCIO -->\n<div id=\"sc" +
-  "orcioModal\" class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('scorcioModal')\">\n  <div c" +
-  "lass=\"modal-box\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onclick=\"chi" +
-  "udiModal('scorcioModal')\">✕</button>\n    <h2>✏️ Apri un nuovo Scorcio</h2>\n    <label class=\"field-label\"" +
-  " for=\"selCamera\">Camera</label>\n    <select id=\"selCamera\" class=\"field\" onchange=\"aggiornaSelVista()\"" +
-  "></select>\n    <label class=\"field-label\" for=\"selVista\">Vista</label>\n    <select id=\"selVista\" class" +
-  "=\"field\"></select>\n    <label class=\"field-label\" for=\"titoloInput\">Titolo o domanda</label>\n    <inpu" +
-  "t id=\"titoloInput\" class=\"field\" type=\"text\" maxlength=\"110\" placeholder=\"Titolo o domanda dello scor" +
-  "cio...\">\n    <label class=\"field-label\" for=\"primoInput\">Primo messaggio</label>\n    <textarea id=\"pri" +
-  "moInput\" class=\"field\" maxlength=\"1500\" style=\"min-height:90px;\" placeholder=\"Scrivi il primo messaggi" +
-  "o per avviare la conversazione...\"></textarea>\n    <div class=\"modal-actions\">\n      <button class=\"btn-" +
-  "ghost\" type=\"button\" onclick=\"chiudiModal('scorcioModal')\">Annulla</button>\n      <button id=\"pubBtn\" " +
-  "class=\"btn-primary\" type=\"button\" onclick=\"creaScorcio()\">Pubblica Scorcio</button>\n    </div>\n  </div" +
-  ">\n</div>\n\n<!-- NUOVA STANZA (admin) -->\n<div id=\"stanzaModal\" class=\"modal-overlay\" onclick=\"if(event" +
-  ".target===this)chiudiModal('stanzaModal')\">\n  <div class=\"modal-box\">\n    <button type=\"button\" class=\"" +
-  "btn-close-modal\" aria-label=\"Chiudi\" onclick=\"chiudiModal('stanzaModal')\">✕</button>\n    <h2>➕ Nuova sta" +
-  "nza</h2>\n    <p class=\"hint\">Scrivi il nome dell'app: la stanza nasce subito con le sue tre viste (Spiega, " +
-  "Migliora, Suggerimenti).</p>\n    <label class=\"field-label\" for=\"stanzaNome\">Nome della stanza</label>\n " +
-  "   <input id=\"stanzaNome\" class=\"field\" type=\"text\" maxlength=\"30\" placeholder=\"Es. Preventivo PRO\" " +
-  "autocomplete=\"off\">\n    <label class=\"field-label\" for=\"stanzaIcona\">Emoji (facoltativa)</label>\n    <" +
-  "input id=\"stanzaIcona\" class=\"field\" type=\"text\" maxlength=\"6\" placeholder=\"Es. 🧾\" autocomplete=\"of" +
-  "f\">\n    <div class=\"modal-actions\">\n      <button class=\"btn-ghost\" type=\"button\" onclick=\"chiudiMod" +
-  "al('stanzaModal')\">Annulla</button>\n      <button id=\"stanzaBtn\" class=\"btn-primary\" type=\"button\" onc" +
-  "lick=\"creaStanza()\">Crea stanza</button>\n    </div>\n  </div>\n</div>\n\n<!-- SEGNALATI (admin) -->\n<div i" +
-  "d=\"segnalatiModal\" class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('segnalatiModal')\">" +
-  "\n  <div class=\"modal-box\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onc" +
-  "lick=\"chiudiModal('segnalatiModal')\">✕</button>\n    <h2>🚩 Messaggi segnalati</h2>\n    <div id=\"segnalatiL" +
-  "ist\"></div>\n  </div>\n</div>\n\n<div id=\"toast\" class=\"toast\"></div>\n\n<script>\nvar struttura = [];\nv" +
-  "ar conteggi = {};\nvar user = null;\nvar selCamera = null, selVista = null, currentScorcioId = null;\nvar navC" +
-  "ount = 0;\nvar deferredPrompt = null;\nvar timerRicerca = null;\nvar pendingAfterLogin = null;\nvar HUB = 'htt" +
-  "ps://apputiliprogratis.pages.dev/';\n\nfunction $(id) { return document.getElementById(id); }\nfunction esc(s)" +
-  " {\n  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').rep" +
-  "lace(/\"/g, '&quot;').replace(/'/g, '&#39;');\n}\nfunction toast(msg) {\n  var t = $('toast'); t.textContent =" +
-  " msg; t.classList.add('show');\n  clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remo" +
-  "ve('show'); }, 3200);\n}\nfunction lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null;" +
-  " } }\nfunction lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }\nfunction lsDel(k) { try { loc" +
-  "alStorage.removeItem(k); } catch (e) {} }\n\nfunction fmt(ms) {\n  var d = new Date(ms), now = new Date();\n  " +
-  "var hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);\n  var start = new Date(now." +
-  "getFullYear(), now.getMonth(), now.getDate()).getTime();\n  if (ms >= start) return 'Oggi, ' + hh;\n  if (ms >" +
-  "= start - 86400000) return 'Ieri, ' + hh;\n  return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth()" +
-  " + 1)).slice(-2) + '/' + String(d.getFullYear()).slice(-2);\n}\n\n/* ---------- API ---------- */\nasync funct" +
-  "ion api(path, body) {\n  var headers = { 'Content-Type': 'application/json' };\n  if (user && user.admin && us" +
-  "er.key) headers['X-Admin-Key'] = user.key;\n  var opts = { method: body ? 'POST' : 'GET', headers: headers };\n" +
-  "  if (body) opts.body = JSON.stringify(body);\n  var r;\n  try { r = await fetch(path, opts); } catch (e) { th" +
-  "row new Error('Non riesco a collegarmi. Riprova tra poco.'); }\n  var d = null;\n  try { d = await r.json(); }" +
-  " catch (e) {}\n  if (!r.ok) throw new Error((d && d.error) || 'Qualcosa non ha funzionato. Riprova.');\n  retu" +
-  "rn d;\n}\nfunction credenziali() {\n  if (!user) return {};\n  if (user.admin) return { nick: 'Cosimo' };\n  r" +
-  "eturn { nick: user.nick, pin: user.pin };\n}\n\n/* ---------- UTENTE ---------- */\nfunction caricaUtente() {\n" +
-  "  try { user = JSON.parse(lsGet('ccv_user') || 'null'); } catch (e) { user = null; }\n  aggiornaUIUtente();\n}" +
-  "\nfunction aggiornaUIUtente() {\n  var b = $('userBtn'), bar = $('adminBar');\n  if (user && user.admin) {\n  " +
-  "  b.textContent = '🛡️ Cosimo'; b.classList.add('admin-active'); bar.classList.add('visible'); aggiornaSegnalat" +
-  "i();\n    if (struttura.length) renderCamere();\n  } else if (user) {\n    b.textContent = '👤 ' + user.nick; b" +
-  ".classList.remove('admin-active'); bar.classList.remove('visible');\n    if (struttura.length) renderCamere();" +
-  "\n  } else {\n    b.textContent = '👤 Entra'; b.classList.remove('admin-active'); bar.classList.remove('visible" +
-  "');\n    if (struttura.length) renderCamere();\n  }\n}\nfunction apriModalUtente() {\n  if (user) {\n    $('us" +
-  "erFormWrap').style.display = 'none'; $('userLoggedWrap').style.display = 'block';\n    $('userTitle').textCont" +
-  "ent = user.admin ? '🛡️ Amministratore' : '👤 Sei dentro';\n    $('userLoggedText').textContent = user.admin ? '" +
-  "Sei collegato come Cosimo (amministratore).' : 'Stai scrivendo come ' + user.nick + '.';\n  } else {\n    $('u" +
-  "serFormWrap').style.display = 'block'; $('userLoggedWrap').style.display = 'none';\n    $('userTitle').textCon" +
-  "tent = '👤 Il tuo nome nella stanza';\n    $('nickInput').value = ''; $('pinInput').value = ''; $('adminInput')" +
-  ".value = '';\n    aggiornaCampoAdmin();\n  }\n  apriModal('userModal');\n}\nfunction aggiornaCampoAdmin() {\n " +
-  " var isAdm = $('nickInput').value.trim().toLowerCase() === 'cosimo';\n  $('adminWrap').style.display = isAdm ?" +
-  " 'block' : 'none';\n  $('pinWrap').style.display = isAdm ? 'none' : 'block';\n}\nasync function entra() {\n  v" +
-  "ar nick = $('nickInput').value.trim();\n  if (!nick) { toast('Scrivi un nickname per continuare.'); return; }\n" +
-  "  var isAdm = nick.toLowerCase() === 'cosimo';\n  var btn = $('enterBtn'); btn.disabled = true;\n  try {\n    " +
-  "if (isAdm) {\n      var key = $('adminInput').value;\n      if (!key) { toast('Scrivi la password amministrato" +
-  "re.'); btn.disabled = false; return; }\n      var prev = user; user = { admin: true, nick: 'Cosimo', key: key " +
-  "};\n      try { await api('/api/admin/verifica'); } catch (e) { user = prev; throw e; }\n      lsSet('ccv_user" +
-  "', JSON.stringify(user));\n    } else {\n      var pin = $('pinInput').value;\n      var res = await api('/api" +
-  "/entra', { nick: nick, pin: pin });\n      user = { nick: res.nick, pin: pin };\n      lsSet('ccv_user', JSON." +
-  "stringify(user));\n    }\n    aggiornaUIUtente();\n    chiudiModal('userModal');\n    toast('Benvenuto, ' + us" +
-  "er.nick + '!');\n    if (currentScorcioId) apriScorcioDati(currentScorcioId);\n    else caricaLista();\n    if" +
-  " (pendingAfterLogin) { var fn = pendingAfterLogin; pendingAfterLogin = null; fn(); }\n  } catch (e) { toast(e." +
-  "message); }\n  btn.disabled = false;\n}\nfunction esci() {\n  user = null; lsDel('ccv_user'); aggiornaUIUtente" +
-  "(); chiudiModal('userModal');\n  if (currentScorcioId) apriScorcioDati(currentScorcioId); else caricaLista();\n" +
-  "}\n\n/* ---------- FINESTRE ---------- */\nfunction apriModal(id) { $(id).classList.add('aperto'); }\nfunction" +
-  " chiudiModal(id) { $(id).classList.remove('aperto'); }\ndocument.addEventListener('keydown', function (e) {\n " +
-  " if (e.key === 'Escape') ['infoModal', 'condividiModal', 'userModal', 'scorcioModal', 'segnalatiModal', 'stanz" +
-  "aModal'].forEach(chiudiModal);\n});\n\n/* ---------- CONDIVISIONE ---------- */\nfunction linkApp() { return l" +
-  "ocation.origin + '/'; }\nvar TESTO_SHARE = '💬 Entra in Camere con vista, la community di App Utili PRO Gratis:" +
-  " senza algoritmi, senza pubblicità, senza registrazione!';\nfunction apriCondivisione() {\n  $('btnWhatsApp')." +
-  "href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(TESTO_SHARE + ' ' + linkApp());\n  $('copyFe" +
-  "edback').style.display = 'none';\n  apriModal('condividiModal');\n}\nasync function condividiNativo() {\n  var" +
-  " d = { title: 'Camere con vista', text: TESTO_SHARE, url: linkApp() };\n  if (navigator.share) { try { await n" +
-  "avigator.share(d); } catch (e) {} } else copiaLink();\n}\nfunction copiaLink() {\n  var fb = $('copyFeedback')" +
-  ";\n  function fallback() {\n    var t = document.createElement('textarea'); t.value = linkApp(); t.style.posit" +
-  "ion = 'fixed'; t.style.opacity = '0';\n    document.body.appendChild(t); t.focus(); t.select();\n    try { doc" +
-  "ument.execCommand('copy'); fb.style.display = 'block'; } catch (e) { alert('Copia questo link: ' + linkApp());" +
-  " }\n    document.body.removeChild(t);\n  }\n  if (navigator.clipboard && navigator.clipboard.writeText) {\n   " +
-  " navigator.clipboard.writeText(linkApp()).then(function () { fb.style.display = 'block'; }).catch(fallback);\n" +
-  "  } else fallback();\n}\n\n/* ---------- INSTALLAZIONE ---------- */\nwindow.addEventListener('beforeinstallpr" +
-  "ompt', function (e) {\n  e.preventDefault(); deferredPrompt = e; $('installBtn').style.display = 'inline-block" +
-  "';\n});\nwindow.addEventListener('appinstalled', function () { $('installBtn').style.display = 'none'; deferre" +
-  "dPrompt = null; });\nasync function installaApp() {\n  if (!deferredPrompt) return;\n  deferredPrompt.prompt()" +
-  ";\n  try { await deferredPrompt.userChoice; } catch (e) {}\n  deferredPrompt = null; $('installBtn').style.dis" +
-  "play = 'none';\n}\nif ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator" +
-  ".serviceWorker.register('/sw.js').catch(function () {}); }); }\n\n/* ---------- STRUTTURA E CAMERE ---------- " +
-  "*/\nfunction trovaCamera(id) { for (var i = 0; i < struttura.length; i++) if (struttura[i].id === id) return s" +
-  "truttura[i]; return null; }\nfunction trovaVista(cam, vid) { if (!cam) return null; for (var i = 0; i < cam.vi" +
-  "ste.length; i++) if (cam.viste[i].id === vid) return cam.viste[i]; return null; }\nfunction nomeLuogo(camId, v" +
-  "Id) {\n  var c = trovaCamera(camId); if (!c) return '';\n  var v = trovaVista(c, vId);\n  return c.icona + ' '" +
-  " + c.nome + (v ? ' › ' + v.nome : '');\n}\nasync function caricaStruttura() {\n  try {\n    var d = await api(" +
-  "'/api/struttura');\n    struttura = d.camere; conteggi = d.conteggi || {};\n  } catch (e) { toast(e.message); " +
-  "}\n}\nfunction conta(camId, vId) {\n  var tot = 0;\n  for (var k in conteggi) {\n    var p = k.split('|');\n  " +
-  "  if (p[0] === camId && (!vId || p[1] === vId)) tot += conteggi[k];\n  }\n  return tot;\n}\nfunction renderCam" +
-  "ere() {\n  var c = $('camereScroll'); c.innerHTML = '';\n  struttura.forEach(function (cam) {\n    var b = doc" +
-  "ument.createElement('button');\n    b.type = 'button';\n    b.className = 'camera-pill' + (selCamera === cam.i" +
-  "d ? ' active' : '');\n    b.innerHTML = '<span>' + esc(cam.icona) + '</span><span>' + esc(cam.nome) + '</span>" +
-  "';\n    b.onclick = function () { location.hash = (selCamera === cam.id) ? '#/' : '#/c/' + cam.id; };\n    c.a" +
-  "ppendChild(b);\n  });\n  if (user && user.admin) {\n    var plus = document.createElement('button');\n    plus" +
-  ".type = 'button'; plus.className = 'camera-pill'; plus.title = 'Nuova stanza';\n    plus.innerHTML = '<span>➕<" +
-  "/span><span>Nuova</span>';\n    plus.onclick = apriNuovaStanza;\n    c.appendChild(plus);\n  }\n  setTimeout(a" +
-  "ggiornaIndicatoreScroll, 60);\n}\nfunction aggiornaIndicatoreScroll() {\n  var el = $('camereScroll'), hint = " +
-  "$('scrollHint'), tip = $('scrollTip');\n  if (!el || !hint) return;\n  var max = el.scrollWidth - el.clientWid" +
-  "th;\n  if (max <= 8 || el.scrollLeft >= max - 10) { hint.classList.add('hidden'); tip.style.opacity = '0'; }\n" +
-  "  else { hint.classList.remove('hidden'); tip.style.opacity = '1'; }\n}\nfunction scorriCamereDestra() { $('ca" +
-  "mereScroll').scrollBy({ left: 200, behavior: 'smooth' }); }\nwindow.addEventListener('resize', aggiornaIndicat" +
-  "oreScroll);\n\nfunction renderViste() {\n  var cam = trovaCamera(selCamera), panel = $('vistePanel');\n  if (!" +
-  "cam) { panel.style.display = 'none'; $('notaCamera').innerHTML = ''; return; }\n  panel.style.display = 'block" +
-  "';\n  $('visteTitle').textContent = 'Viste nella camera \"' + cam.nome + '\"';\n  var g = $('visteGrid'); g.in" +
-  "nerHTML = '';\n  var all = document.createElement('button');\n  all.type = 'button'; all.className = 'vista-bt" +
-  "n' + (!selVista ? ' active' : '');\n  all.innerHTML = '<span>Tutte le viste</span><span class=\"vista-count\">" +
-  "' + conta(cam.id) + '</span>';\n  all.onclick = function () { location.hash = '#/c/' + cam.id; };\n  g.appendC" +
-  "hild(all);\n  cam.viste.forEach(function (v) {\n    var b = document.createElement('button');\n    b.type = 'b" +
-  "utton'; b.className = 'vista-btn' + (selVista === v.id ? ' active' : '');\n    b.innerHTML = '<span>' + esc(v." +
-  "nome) + '</span><span class=\"vista-count\">' + conta(cam.id, v.id) + '</span>';\n    b.onclick = function () " +
-  "{ location.hash = '#/c/' + cam.id + '/' + v.id; };\n    g.appendChild(b);\n  });\n  var nota = '';\n  if (cam." +
-  "id === 'libera') {\n    nota = '<div class=\"nota-camera\"><strong>📜 Regole della casa</strong><ol>' +\n      " +
-  "'<li>Rispetto: niente insulti o attacchi alle persone.</li>' +\n      '<li>Niente razzismo né incitamento all\\" +
-  "'odio.</li>' +\n      '<li>Niente pornografia.</li>' +\n      '<li>Niente dati personali di privati: telefono," +
-  " indirizzo di casa, dati di altre persone.</li>' +\n      '<li>I messaggi non adatti vengono cancellati.</li><" +
-  "/ol></div>';\n  } else if (cam.id === 'ambulanze') {\n    nota = '<div class=\"nota-camera\">🚨 Per un\\'emerge" +
-  "nza chiama il <strong>112</strong>: qui non si risponde alle urgenze.</div>';\n  }\n  if (user && user.admin &" +
-  "& conta(cam.id) === 0) {\n    nota += '<div class=\"nota-camera\"><button class=\"del-btn\" type=\"button\" on" +
-  "click=\"eliminaStanza(\\'' + cam.id + '\\')\">🗑️ Elimina questa stanza (è vuota)</button></div>';\n  }\n  $('n" +
-  "otaCamera').innerHTML = nota;\n}\nfunction apriNuovaStanza() {\n  if (!(user && user.admin)) return;\n  $('sta" +
-  "nzaNome').value = ''; $('stanzaIcona').value = '';\n  apriModal('stanzaModal');\n  setTimeout(function () { $(" +
-  "'stanzaNome').focus(); }, 80);\n}\nasync function creaStanza() {\n  var nome = $('stanzaNome').value.trim();\n" +
-  "  if (nome.length < 2) { toast('Scrivi il nome della stanza.'); return; }\n  var b = $('stanzaBtn'); b.disable" +
-  "d = true;\n  try {\n    var r = await api('/api/admin/stanza/nuova', { nome: nome, icona: $('stanzaIcona').val" +
-  "ue.trim() });\n    chiudiModal('stanzaModal');\n    await caricaStruttura(); renderCamere();\n    toast('Stanz" +
-  "a creata ✅');\n    location.hash = '#/c/' + r.id;\n  } catch (e) { toast(e.message); }\n  b.disabled = false;\n" +
-  "}\nasync function eliminaStanza(id) {\n  var cam = trovaCamera(id);\n  if (!cam || !confirm('Vuoi eliminare la" +
-  " stanza \"' + cam.nome + '\"?')) return;\n  try {\n    await api('/api/admin/stanza/elimina', { id: id });\n  " +
-  "  await caricaStruttura(); vaiHome(); renderCamere();\n    toast('Stanza eliminata');\n  } catch (e) { toast(e" +
-  ".message); }\n}\n\n/* ---------- NAVIGAZIONE ---------- */\nfunction vaiHome() { location.hash = '#/'; }\nfunc" +
-  "tion indietro() {\n  if (navCount > 0) history.back();\n  else if (currentScorcioId && window._scorcioCorrente" +
-  ") {\n    var s = window._scorcioCorrente; location.hash = '#/c/' + s.camera + '/' + s.vista;\n  } else vaiHome" +
-  "();\n}\nwindow.addEventListener('hashchange', function () { navCount++; onRoute(); });\n\nasync function onRou" +
-  "te() {\n  var h = location.hash || '#/';\n  var m;\n  selCamera = null; selVista = null;\n  if ((m = h.match(/" +
-  "^#\\/s\\/(\\d+)$/))) {\n    currentScorcioId = parseInt(m[1], 10);\n    $('homeView').style.display = 'none'; " +
-  "$('threadView').style.display = 'block';\n    window.scrollTo(0, 0);\n    apriScorcioDati(currentScorcioId);\n" +
-  "    return;\n  }\n  currentScorcioId = null;\n  if ((m = h.match(/^#\\/c\\/([a-z0-9-]+)(?:\\/([a-z0-9-]+))?$/)" +
-  ")) {\n    if (trovaCamera(m[1])) {\n      selCamera = m[1];\n      if (m[2] && trovaVista(trovaCamera(m[1]), m" +
-  "[2])) selVista = m[2];\n    }\n  }\n  $('threadView').style.display = 'none'; $('homeView').style.display = 'b" +
-  "lock';\n  renderCamere(); renderViste();\n  caricaLista();\n}\n\n/* ---------- LISTA SCORCI ---------- */\nfun" +
-  "ction ricercaDifferita() { clearTimeout(timerRicerca); timerRicerca = setTimeout(caricaLista, 280); }\nasync f" +
-  "unction caricaLista() {\n  var list = $('scorciList');\n  var q = $('searchInput').value.trim();\n  $('listaTi" +
-  "tolo').textContent = q ? 'Risultati della ricerca' : (selCamera ? '' : 'Ultimi scorci');\n  list.innerHTML = '" +
-  "<div class=\"loading\">Caricamento…</div>';\n  try {\n    var url = '/api/scorci?camera=' + encodeURIComponent" +
-  "(selCamera || '') + '&vista=' + encodeURIComponent(selVista || '') + '&q=' + encodeURIComponent(q);\n    var d" +
-  " = await api(url);\n    list.innerHTML = '';\n    if (!d.scorci.length) {\n      list.innerHTML = '<div class=" +
-  "\"empty-state\">Nessuno scorcio trovato qui.<br>Apri tu il primo con il pulsante <strong>+ Apri scorcio</stron" +
-  "g>!</div>';\n      return;\n    }\n    d.scorci.forEach(function (s) {\n      var card = document.createElemen" +
-  "t('div');\n      card.className = 'scorcio-card';\n      card.onclick = function () { location.hash = '#/s/' +" +
-  " s.id; };\n      var prev = s.ult_testo ? esc((s.ult_autore || '') + ': ' + s.ult_testo) : '';\n      var del " +
-  "= (user && user.admin) ? '<button class=\"del-btn\" type=\"button\" onclick=\"eliminaScorcio(event,' + s.id + " +
-  "')\">🗑️ Elimina</button>' : '';\n      card.innerHTML =\n        '<div class=\"scorcio-meta\"><span class=\"ba" +
-  "dge-loc\">' + esc(nomeLuogo(s.camera, s.vista)) + '</span><span>' + esc(fmt(s.ultimo)) + '</span></div>' +\n  " +
-  "      '<div class=\"scorcio-title\">' + esc(s.titolo) + '</div>' +\n        '<div class=\"scorcio-preview\">' " +
-  "+ prev + '</div>' +\n        '<div class=\"scorcio-footer\"><span>💬 ' + s.n + (s.n === 1 ? ' messaggio' : ' me" +
-  "ssaggi') + '</span>' + del + '</div>';\n      list.appendChild(card);\n    });\n  } catch (e) {\n    list.inne" +
-  "rHTML = '<div class=\"empty-state\">' + esc(e.message) + '</div>';\n  }\n}\n\n/* ---------- SCORCIO ----------" +
-  " */\nasync function apriScorcioDati(id) {\n  var head = $('threadHeader'), ml = $('messagesList');\n  try {\n " +
-  "   var d = await api('/api/scorcio?id=' + id);\n    if (id !== currentScorcioId) return;\n    window._scorcioC" +
-  "orrente = d.scorcio;\n    head.innerHTML =\n      '<div class=\"scorcio-meta\" style=\"margin-bottom:0;\"><spa" +
-  "n class=\"badge-loc\">' + esc(nomeLuogo(d.scorcio.camera, d.scorcio.vista)) + '</span>' +\n      '<span>Aperto" +
-  " da <strong>' + esc(d.scorcio.autore) + '</strong></span></div>' +\n      '<div class=\"thread-title\">' + esc" +
-  "(d.scorcio.titolo) + '</div>';\n    var votati = [];\n    try { votati = JSON.parse(lsGet('ccv_votati') || '[]" +
-  "'); } catch (e) {}\n    ml.innerHTML = '';\n    d.messaggi.forEach(function (m) {\n      var voted = votati.in" +
-  "dexOf(m.id) !== -1;\n      var owner = m.autore === 'Cosimo' ? ' <span class=\"owner-badge\" title=\"Creatore " +
-  "della community\">✔</span>' : '';\n      var del = (user && user.admin) ? '<button class=\"del-btn\" type=\"bu" +
-  "tton\" onclick=\"eliminaMessaggio(' + m.id + ')\">🗑️ Elimina' + (m.segnalato ? ' (🚩' + m.segnalato + ')' : '')" +
-  " + '</button>' : '';\n      var div = document.createElement('div');\n      div.className = 'msg-card';\n     " +
-  " div.innerHTML =\n        '<div class=\"msg-top\"><span class=\"msg-author\">' + esc(m.autore) + owner + '</sp" +
-  "an><span class=\"msg-time\">' + esc(fmt(m.creato)) + '</span></div>' +\n        '<div class=\"msg-body\">' + e" +
-  "sc(m.testo) + '</div>' +\n        '<div class=\"msg-actions\">' +\n        '<button class=\"act-btn' + (voted " +
-  "? ' voted' : '') + '\" type=\"button\" onclick=\"votaUtile(' + m.id + ')\">✨ Utile (' + m.utile + ')</button>'" +
-  " +\n        '<button class=\"act-btn report\" type=\"button\" onclick=\"segnala(' + m.id + ')\">🚩 Segnala</but" +
-  "ton>' + del + '</div>';\n      ml.appendChild(div);\n    });\n  } catch (e) {\n    head.innerHTML = '<div clas" +
-  "s=\"empty-state\">' + esc(e.message) + '</div>'; ml.innerHTML = '';\n  }\n}\nfunction richiediLogin(fn) { pend" +
-  "ingAfterLogin = fn; apriModalUtente(); }\n\nasync function inviaMessaggio() {\n  if (!user) { richiediLogin(in" +
-  "viaMessaggio); return; }\n  var testo = $('replyInput').value.trim();\n  if (!testo) return;\n  var b = $('sen" +
-  "dBtn'); b.disabled = true;\n  try {\n    var body = credenziali(); body.scorcio = currentScorcioId; body.testo" +
-  " = testo;\n    await api('/api/messaggio/nuovo', body);\n    $('replyInput').value = '';\n    await apriScorci" +
-  "oDati(currentScorcioId);\n    aggiornaConteggi();\n  } catch (e) { toast(e.message); }\n  b.disabled = false;\n" +
-  "}\nasync function votaUtile(id) {\n  if (!user) { richiediLogin(function () { votaUtile(id); }); return; }\n  " +
-  "var votati = [];\n  try { votati = JSON.parse(lsGet('ccv_votati') || '[]'); } catch (e) {}\n  if (votati.index" +
-  "Of(id) !== -1) { toast('Hai già votato questo messaggio.'); return; }\n  try {\n    var body = credenziali(); " +
-  "body.msg = id;\n    await api('/api/utile', body);\n    votati.push(id); lsSet('ccv_votati', JSON.stringify(vo" +
-  "tati));\n    apriScorcioDati(currentScorcioId);\n  } catch (e) { toast(e.message); }\n}\nasync function segnal" +
-  "a(id) {\n  if (!confirm('Vuoi segnalare questo messaggio?')) return;\n  try { await api('/api/segnala', { msg:" +
-  " id }); toast('Grazie, ho ricevuto la segnalazione.'); } catch (e) { toast(e.message); }\n}\n\n/* ---------- N" +
-  "UOVO SCORCIO ---------- */\nfunction apriModalNuovoScorcio() {\n  if (!user) { richiediLogin(apriModalNuovoSco" +
-  "rcio); return; }\n  var sc = $('selCamera'); sc.innerHTML = '';\n  struttura.forEach(function (c) {\n    var o" +
-  " = document.createElement('option'); o.value = c.id; o.textContent = c.icona + ' ' + c.nome;\n    if (c.id ===" +
-  " selCamera) o.selected = true; sc.appendChild(o);\n  });\n  aggiornaSelVista();\n  $('titoloInput').value = ''" +
-  "; $('primoInput').value = '';\n  apriModal('scorcioModal');\n}\nfunction aggiornaSelVista() {\n  var cam = tro" +
-  "vaCamera($('selCamera').value), sv = $('selVista'); sv.innerHTML = '';\n  if (!cam) return;\n  cam.viste.forEa" +
-  "ch(function (v) {\n    var o = document.createElement('option'); o.value = v.id; o.textContent = v.nome;\n    " +
-  "if (v.id === selVista) o.selected = true; sv.appendChild(o);\n  });\n}\nasync function creaScorcio() {\n  var " +
-  "titolo = $('titoloInput').value.trim(), testo = $('primoInput').value.trim();\n  if (!titolo || !testo) { toas" +
-  "t('Inserisci sia il titolo sia il primo messaggio.'); return; }\n  var b = $('pubBtn'); b.disabled = true;\n  " +
-  "try {\n    var body = credenziali();\n    body.camera = $('selCamera').value; body.vista = $('selVista').value" +
-  "; body.titolo = titolo; body.testo = testo;\n    var r = await api('/api/scorcio/nuovo', body);\n    chiudiMod" +
-  "al('scorcioModal');\n    aggiornaConteggi();\n    location.hash = '#/s/' + r.id;\n  } catch (e) { toast(e.mess" +
-  "age); }\n  b.disabled = false;\n}\nasync function aggiornaConteggi() {\n  try { var d = await api('/api/strutt" +
-  "ura'); conteggi = d.conteggi || {}; if (!currentScorcioId) renderViste(); } catch (e) {}\n}\n\n/* ---------- A" +
-  "DMIN ---------- */\nasync function eliminaScorcio(ev, id) {\n  ev.stopPropagation();\n  if (!confirm('Vuoi eli" +
-  "minare definitivamente questo scorcio?')) return;\n  try { await api('/api/admin/scorcio/elimina', { id: id })" +
-  "; toast('Scorcio eliminato.'); aggiornaConteggi(); caricaLista(); aggiornaSegnalati(); } catch (e) { toast(e.m" +
-  "essage); }\n}\nasync function eliminaMessaggio(id) {\n  if (!confirm('Vuoi eliminare questo messaggio?')) retu" +
-  "rn;\n  try {\n    var r = await api('/api/admin/messaggio/elimina', { id: id });\n    aggiornaConteggi(); aggi" +
-  "ornaSegnalati();\n    if (r.scorcioEliminato) vaiHome(); else apriScorcioDati(currentScorcioId);\n  } catch (e" +
-  ") { toast(e.message); }\n}\nasync function aggiornaSegnalati() {\n  if (!(user && user.admin)) return;\n  try " +
-  "{ var d = await api('/api/admin/segnalati'); $('nSegnalati').textContent = d.messaggi.length ? '(' + d.messagg" +
-  "i.length + ')' : ''; } catch (e) {}\n}\nasync function apriSegnalati() {\n  var box = $('segnalatiList'); box." +
-  "innerHTML = '<div class=\"loading\">Caricamento…</div>';\n  apriModal('segnalatiModal');\n  try {\n    var d =" +
-  " await api('/api/admin/segnalati');\n    if (!d.messaggi.length) { box.innerHTML = '<p>Nessun messaggio segnal" +
-  "ato. 🎉</p>'; return; }\n    box.innerHTML = '';\n    d.messaggi.forEach(function (m) {\n      var div = docume" +
-  "nt.createElement('div'); div.className = 'report-item';\n      div.innerHTML = '<div class=\"rt\">🚩 ' + m.segn" +
-  "alato + ' · ' + esc(m.autore) + ' · ' + esc(m.titolo) + '</div>' +\n        '<div class=\"rb\">' + esc(m.testo" +
-  ") + '</div>' +\n        '<div class=\"report-actions\">' +\n        '<button class=\"btn-ghost\" type=\"button" +
-  "\" onclick=\"chiudiModal(\\'segnalatiModal\\');location.hash=\\'#/s/' + m.scorcio_id + '\\'\">Apri</button>' +" +
-  "\n        '<button class=\"btn-ghost\" type=\"button\" onclick=\"ignoraSegnalazione(' + m.id + ')\">Ignora</bu" +
-  "tton>' +\n        '<button class=\"del-btn\" type=\"button\" onclick=\"eliminaDaSegnalati(' + m.id + ')\">🗑️ E" +
-  "limina</button></div>';\n      box.appendChild(div);\n    });\n  } catch (e) { box.innerHTML = '<p>' + esc(e.m" +
-  "essage) + '</p>'; }\n}\nasync function ignoraSegnalazione(id) { try { await api('/api/admin/segnalazione/azzer" +
-  "a', { id: id }); apriSegnalati(); aggiornaSegnalati(); } catch (e) { toast(e.message); } }\nasync function eli" +
-  "minaDaSegnalati(id) {\n  if (!confirm('Vuoi eliminare questo messaggio?')) return;\n  try { await api('/api/ad" +
-  "min/messaggio/elimina', { id: id }); apriSegnalati(); aggiornaSegnalati(); aggiornaConteggi(); } catch (e) { t" +
-  "oast(e.message); }\n}\nasync function scaricaBackup() {\n  try {\n    var d = await api('/api/admin/backup');\n" +
-  "    var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });\n    var url = URL.create" +
-  "ObjectURL(blob); var a = document.createElement('a');\n    a.href = url; a.download = 'backup-camere-con-vista" +
-  "-' + new Date().toISOString().slice(0, 10) + '.json';\n    document.body.appendChild(a); a.click(); document.b" +
-  "ody.removeChild(a); URL.revokeObjectURL(url);\n  } catch (e) { toast(e.message); }\n}\n\n/* ---------- AVVIO -" +
-  "--------- */\n(async function avvio() {\n  caricaUtente();\n  await caricaStruttura();\n  renderCamere();\n  o" +
-  "nRoute();\n})();\n</script>\n</body>\n</html>\n"
+  "    </div>\n  </div>\n</div>\n\n<div style=\"text-align:center;margin:18px 0 6px\"><button class=\"btn-ghost\"" +
+  " type=\"button\" onclick=\"apriScrivimi()\">✉️ Scrivimi</button></div>\n<footer>\n  © 2026 Cosimo Ariano – Cam" +
+  "ere con vista, la community di App Utili PRO Gratis. Tutti i diritti riservati.<br>\n  <a href=\"https://apput" +
+  "iliprogratis.pages.dev/\" target=\"_blank\" rel=\"noopener\">← Torna alle App Utili PRO Gratis</a>\n</footer>\n" +
+  "\n<!-- INFO -->\n<div id=\"infoModal\" class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('i" +
+  "nfoModal')\">\n  <div class=\"modal-box\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"" +
+  "Chiudi\" onclick=\"chiudiModal('infoModal')\">✕</button>\n    <h2>ℹ️ Camere con vista</h2>\n    <p>È la commun" +
+  "ity di App Utili PRO Gratis. Si entra in una Camera, ci si affaccia su una Vista e si apre uno Scorcio, cioè u" +
+  "na discussione.</p>\n\n    <h3>🚫 Senza algoritmi</h3>\n    <p>Gli scorci sono in ordine di ultimo messaggio. N" +
+  "iente pubblicità, niente registrazione.</p>\n\n    <h3>💬 Domande, dubbi e idee</h3>\n    <p>Per qualsiasi doma" +
+  "nda, dubbio o idea sulle app, scrivi nella Camera dell'app interessata: la risposta resta visibile a tutti e a" +
+  "iuta anche chi ha lo stesso dubbio, senza dover ripetere le stesse spiegazioni.</p>\n\n    <h3>📜 Regole</h3>\n" +
+  "    <ol>\n      <li>Rispetto: niente insulti o attacchi alle persone.</li>\n      <li>Niente razzismo né incit" +
+  "amento all'odio.</li>\n      <li>Niente pornografia.</li>\n      <li>Niente dati personali di privati: telefon" +
+  "o, indirizzo di casa, dati di altre persone.</li>\n      <li>I messaggi non adatti vengono cancellati.</li>\n " +
+  "   </ol>\n\n    <h3>🔒 Privacy</h3>\n    <p>Non ti chiediamo email né dati personali: scegli solo un nickname. " +
+  "I messaggi sono pubblici e li vedono tutti, quindi non scrivere dati personali. Se vuoi che un tuo messaggio s" +
+  "ia cancellato, tocca «Segnala» sul messaggio oppure scrivimi con il tasto qui sotto.</p>\n    <div class=\"mod" +
+  "al-actions\" style=\"justify-content:flex-start\"><button class=\"btn-ghost\" type=\"button\" onclick=\"chiudi" +
+  "Modal('infoModal');apriScrivimi()\">✉️ Scrivimi</button></div>\n\n    <h3>✍️ I tuoi messaggi</h3>\n    <p>Scri" +
+  "vendo accetti che siano visibili nella community. Restano tuoi.</p>\n\n    <h3>📲 Sul telefono, come un'app</h3" +
+  ">\n    <p>Su Android tocca \"Installa l'app\" in alto, se compare. Su iPhone tocca il tasto Condividi del brow" +
+  "ser e scegli \"Aggiungi alla schermata Home\".</p>\n\n    <p style=\"margin-top:14px; font-size:0.8rem; text-a" +
+  "lign:center; color:var(--muted);\">© 2026 Cosimo Ariano</p>\n  </div>\n</div>\n\n<!-- CONDIVIDI -->\n<div id=\"" +
+  "condividiModal\" class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('condividiModal')\">\n  " +
+  "<div class=\"modal-box\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onclick" +
+  "=\"chiudiModal('condividiModal')\">✕</button>\n    <h2>📤 Condividi Camere con vista</h2>\n    <p>Fai conoscere" +
+  " questa community a un amico: è gratuita per tutti.</p>\n    <button type=\"button\" class=\"btn-share-action " +
+  "share-native\" onclick=\"condividiNativo()\">📱 Condividi su Social / App del telefono</button>\n    <a id=\"bt" +
+  "nWhatsApp\" href=\"#\" target=\"_blank\" rel=\"noopener\" class=\"btn-share-action share-wa\">💬 Condividi su W" +
+  "hatsApp</a>\n    <button type=\"button\" class=\"btn-share-action share-copy\" onclick=\"copiaLink()\">📋 Copia" +
+  " il link per incollarlo ovunque</button>\n    <div id=\"copyFeedback\" class=\"copy-feedback\">✅ Link copiato!" +
+  " Ora puoi incollarlo dove vuoi.</div>\n  </div>\n</div>\n\n<!-- UTENTE -->\n<div id=\"userModal\" class=\"moda" +
+  "l-overlay\" onclick=\"if(event.target===this)chiudiModal('userModal')\">\n  <div class=\"modal-box\">\n    <bu" +
+  "tton type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onclick=\"chiudiModal('userModal')\">✕</b" +
+  "utton>\n    <h2 id=\"userTitle\">👤 Il tuo nome nella stanza</h2>\n    <div id=\"userFormWrap\">\n      <p clas" +
+  "s=\"hint\">Nessuna email. Scegli un nickname e un PIN di 4-12 caratteri: il PIN protegge il tuo nickname, così" +
+  " nessuno può scrivere al posto tuo. Se lo dimentichi dovrai scegliere un altro nickname.</p>\n      <label cla" +
+  "ss=\"field-label\" for=\"nickInput\">Nickname</label>\n      <input id=\"nickInput\" class=\"field\" type=\"te" +
+  "xt\" maxlength=\"20\" placeholder=\"Es. Marco_84\" autocomplete=\"off\" oninput=\"aggiornaCampoAdmin()\">\n   " +
+  "   <div id=\"pinWrap\">\n        <label class=\"field-label\" for=\"pinInput\">PIN</label>\n        <input id=" +
+  "\"pinInput\" class=\"field\" type=\"password\" maxlength=\"12\" placeholder=\"4-12 caratteri\" autocomplete=\"" +
+  "off\">\n      </div>\n      <div id=\"adminWrap\" style=\"display:none;\">\n        <label class=\"field-label" +
+  "\" for=\"adminInput\">Password amministratore</label>\n        <input id=\"adminInput\" class=\"field\" type=\"" +
+  "password\" placeholder=\"Password\" autocomplete=\"off\">\n      </div>\n      <div class=\"modal-actions\">\n" +
+  "        <button class=\"btn-ghost\" type=\"button\" onclick=\"chiudiModal('userModal')\">Annulla</button>\n   " +
+  "     <button id=\"enterBtn\" class=\"btn-primary\" type=\"button\" onclick=\"entra()\">Entra</button>\n      <" +
+  "/div>\n    </div>\n    <div id=\"userLoggedWrap\" style=\"display:none;\">\n      <p id=\"userLoggedText\"></p" +
+  ">\n      <div class=\"modal-actions\">\n        <button class=\"btn-ghost\" type=\"button\" onclick=\"chiudiMo" +
+  "dal('userModal')\">Chiudi</button>\n        <button class=\"btn-primary\" type=\"button\" onclick=\"esci()\">E" +
+  "sci</button>\n      </div>\n    </div>\n  </div>\n</div>\n\n<!-- NUOVO SCORCIO -->\n<div id=\"scorcioModal\" c" +
+  "lass=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('scorcioModal')\">\n  <div class=\"modal-b" +
+  "ox\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onclick=\"chiudiModal('scor" +
+  "cioModal')\">✕</button>\n    <h2>✏️ Apri un nuovo Scorcio</h2>\n    <label class=\"field-label\" for=\"selCame" +
+  "ra\">Camera</label>\n    <select id=\"selCamera\" class=\"field\" onchange=\"aggiornaSelVista()\"></select>\n " +
+  "   <label class=\"field-label\" for=\"selVista\">Vista</label>\n    <select id=\"selVista\" class=\"field\"></" +
+  "select>\n    <label class=\"field-label\" for=\"titoloInput\">Titolo o domanda</label>\n    <input id=\"titolo" +
+  "Input\" class=\"field\" type=\"text\" maxlength=\"110\" placeholder=\"Titolo o domanda dello scorcio...\">\n  " +
+  "  <label class=\"field-label\" for=\"primoInput\">Primo messaggio</label>\n    <textarea id=\"primoInput\" cla" +
+  "ss=\"field\" maxlength=\"1500\" style=\"min-height:90px;\" placeholder=\"Scrivi il primo messaggio per avviare" +
+  " la conversazione...\"></textarea>\n    <div class=\"modal-actions\">\n      <button class=\"btn-ghost\" type=" +
+  "\"button\" onclick=\"chiudiModal('scorcioModal')\">Annulla</button>\n      <button id=\"pubBtn\" class=\"btn-p" +
+  "rimary\" type=\"button\" onclick=\"creaScorcio()\">Pubblica Scorcio</button>\n    </div>\n  </div>\n</div>\n\n" +
+  "<!-- SCRIVIMI -->\n<div id=\"scrivimiModal\" class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiMo" +
+  "dal('scrivimiModal')\">\n  <div class=\"modal-box\">\n    <button type=\"button\" class=\"btn-close-modal\" ar" +
+  "ia-label=\"Chiudi\" onclick=\"chiudiModal('scrivimiModal')\">✕</button>\n    <h2>✉️ Scrivimi</h2>\n    <form i" +
+  "d=\"frmScrivimi\" onsubmit=\"return inviaScrivimi(event)\">\n      <label class=\"field-label\" for=\"smMsg\">" +
+  "Il tuo messaggio</label>\n      <textarea id=\"smMsg\" class=\"field\" rows=\"5\" maxlength=\"2000\" required>" +
+  "</textarea>\n      <label class=\"field-label\" for=\"smContact\">Come ti rispondo? (facoltativo: email o altr" +
+  "o contatto)</label>\n      <input id=\"smContact\" class=\"field\" type=\"text\" maxlength=\"200\" autocomplet" +
+  "e=\"off\">\n      <input type=\"text\" id=\"smBot\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\" " +
+  "style=\"position:absolute;left:-9999px;opacity:0;height:0;width:0\">\n      <p class=\"hint\">Il tuo contatto " +
+  "serve solo per risponderti e non viene pubblicato. Se non lo lasci, non potrò risponderti.</p>\n      <div cla" +
+  "ss=\"modal-actions\">\n        <button class=\"btn-ghost\" type=\"button\" onclick=\"chiudiModal('scrivimiModa" +
+  "l')\">Annulla</button>\n        <button id=\"smBtn\" class=\"btn-primary\" type=\"submit\">Invia</button>\n   " +
+  "   </div>\n    </form>\n    <div id=\"smOk\" style=\"display:none;font-weight:700;margin-top:10px\">✅ Grazie! " +
+  "Ho ricevuto il tuo messaggio.</div>\n    <div id=\"smErr\" style=\"display:none;color:var(--danger);font-weigh" +
+  "t:700;margin-top:10px\">Non sono riuscito a inviare. Riprova tra poco.</div>\n  </div>\n</div>\n\n<!-- NUOVA S" +
+  "TANZA (admin) -->\n<div id=\"stanzaModal\" class=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModa" +
+  "l('stanzaModal')\">\n  <div class=\"modal-box\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-l" +
+  "abel=\"Chiudi\" onclick=\"chiudiModal('stanzaModal')\">✕</button>\n    <h2>➕ Nuova stanza</h2>\n    <p class=\"" +
+  "hint\">Scrivi il nome dell'app: la stanza nasce subito con le sue tre viste (Spiega, Migliora, Suggerimenti).<" +
+  "/p>\n    <label class=\"field-label\" for=\"stanzaNome\">Nome della stanza</label>\n    <input id=\"stanzaNome" +
+  "\" class=\"field\" type=\"text\" maxlength=\"30\" placeholder=\"Es. Preventivo PRO\" autocomplete=\"off\">\n  " +
+  "  <label class=\"field-label\" for=\"stanzaIcona\">Emoji (facoltativa)</label>\n    <input id=\"stanzaIcona\" " +
+  "class=\"field\" type=\"text\" maxlength=\"6\" placeholder=\"Es. 🧾\" autocomplete=\"off\">\n    <div class=\"mo" +
+  "dal-actions\">\n      <button class=\"btn-ghost\" type=\"button\" onclick=\"chiudiModal('stanzaModal')\">Annul" +
+  "la</button>\n      <button id=\"stanzaBtn\" class=\"btn-primary\" type=\"button\" onclick=\"creaStanza()\">Cre" +
+  "a stanza</button>\n    </div>\n  </div>\n</div>\n\n<!-- SEGNALATI (admin) -->\n<div id=\"segnalatiModal\" clas" +
+  "s=\"modal-overlay\" onclick=\"if(event.target===this)chiudiModal('segnalatiModal')\">\n  <div class=\"modal-bo" +
+  "x\">\n    <button type=\"button\" class=\"btn-close-modal\" aria-label=\"Chiudi\" onclick=\"chiudiModal('segna" +
+  "latiModal')\">✕</button>\n    <h2>🚩 Messaggi segnalati</h2>\n    <div id=\"segnalatiList\"></div>\n  </div>\n<" +
+  "/div>\n\n<div id=\"toast\" class=\"toast\"></div>\n\n<script>\nvar struttura = [];\nvar conteggi = {};\nvar us" +
+  "er = null;\nvar selCamera = null, selVista = null, currentScorcioId = null;\nvar navCount = 0;\nvar deferredPr" +
+  "ompt = null;\nvar timerRicerca = null;\nvar pendingAfterLogin = null;\nvar HUB = 'https://apputiliprogratis.pa" +
+  "ges.dev/';\n\nfunction $(id) { return document.getElementById(id); }\nfunction esc(s) {\n  return String(s == " +
+  "null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').rep" +
+  "lace(/'/g, '&#39;');\n}\nfunction toast(msg) {\n  var t = $('toast'); t.textContent = msg; t.classList.add('sh" +
+  "ow');\n  clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 3200);\n}\n" +
+  "function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }\nfunction lsSet(k, v)" +
+  " { try { localStorage.setItem(k, v); } catch (e) {} }\nfunction lsDel(k) { try { localStorage.removeItem(k); }" +
+  " catch (e) {} }\n\nfunction fmt(ms) {\n  var d = new Date(ms), now = new Date();\n  var hh = ('0' + d.getHours" +
+  "()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);\n  var start = new Date(now.getFullYear(), now.getMont" +
+  "h(), now.getDate()).getTime();\n  if (ms >= start) return 'Oggi, ' + hh;\n  if (ms >= start - 86400000) return" +
+  " 'Ieri, ' + hh;\n  return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + S" +
+  "tring(d.getFullYear()).slice(-2);\n}\n\n/* ---------- API ---------- */\nasync function api(path, body) {\n  v" +
+  "ar headers = { 'Content-Type': 'application/json' };\n  if (user && user.admin && user.key) headers['X-Admin-K" +
+  "ey'] = user.key;\n  var opts = { method: body ? 'POST' : 'GET', headers: headers };\n  if (body) opts.body = J" +
+  "SON.stringify(body);\n  var r;\n  try { r = await fetch(path, opts); } catch (e) { throw new Error('Non riesco" +
+  " a collegarmi. Riprova tra poco.'); }\n  var d = null;\n  try { d = await r.json(); } catch (e) {}\n  if (!r.o" +
+  "k) throw new Error((d && d.error) || 'Qualcosa non ha funzionato. Riprova.');\n  return d;\n}\nfunction creden" +
+  "ziali() {\n  if (!user) return {};\n  if (user.admin) return { nick: 'Cosimo' };\n  return { nick: user.nick, " +
+  "pin: user.pin };\n}\n\n/* ---------- UTENTE ---------- */\nfunction caricaUtente() {\n  try { user = JSON.pars" +
+  "e(lsGet('ccv_user') || 'null'); } catch (e) { user = null; }\n  aggiornaUIUtente();\n}\nfunction aggiornaUIUte" +
+  "nte() {\n  var b = $('userBtn'), bar = $('adminBar');\n  if (user && user.admin) {\n    b.textContent = '🛡️ Co" +
+  "simo'; b.classList.add('admin-active'); bar.classList.add('visible'); aggiornaSegnalati();\n    if (struttura." +
+  "length) renderCamere();\n  } else if (user) {\n    b.textContent = '👤 ' + user.nick; b.classList.remove('admin" +
+  "-active'); bar.classList.remove('visible');\n    if (struttura.length) renderCamere();\n  } else {\n    b.text" +
+  "Content = '👤 Entra'; b.classList.remove('admin-active'); bar.classList.remove('visible');\n    if (struttura.l" +
+  "ength) renderCamere();\n  }\n}\nfunction apriModalUtente() {\n  if (user) {\n    $('userFormWrap').style.displ" +
+  "ay = 'none'; $('userLoggedWrap').style.display = 'block';\n    $('userTitle').textContent = user.admin ? '🛡️ A" +
+  "mministratore' : '👤 Sei dentro';\n    $('userLoggedText').textContent = user.admin ? 'Sei collegato come Cosim" +
+  "o (amministratore).' : 'Stai scrivendo come ' + user.nick + '.';\n  } else {\n    $('userFormWrap').style.disp" +
+  "lay = 'block'; $('userLoggedWrap').style.display = 'none';\n    $('userTitle').textContent = '👤 Il tuo nome ne" +
+  "lla stanza';\n    $('nickInput').value = ''; $('pinInput').value = ''; $('adminInput').value = '';\n    aggior" +
+  "naCampoAdmin();\n  }\n  apriModal('userModal');\n}\nfunction aggiornaCampoAdmin() {\n  var isAdm = $('nickInpu" +
+  "t').value.trim().toLowerCase() === 'cosimo';\n  $('adminWrap').style.display = isAdm ? 'block' : 'none';\n  $(" +
+  "'pinWrap').style.display = isAdm ? 'none' : 'block';\n}\nasync function entra() {\n  var nick = $('nickInput')" +
+  ".value.trim();\n  if (!nick) { toast('Scrivi un nickname per continuare.'); return; }\n  var isAdm = nick.toLo" +
+  "werCase() === 'cosimo';\n  var btn = $('enterBtn'); btn.disabled = true;\n  try {\n    if (isAdm) {\n      var" +
+  " key = $('adminInput').value;\n      if (!key) { toast('Scrivi la password amministratore.'); btn.disabled = f" +
+  "alse; return; }\n      var prev = user; user = { admin: true, nick: 'Cosimo', key: key };\n      try { await a" +
+  "pi('/api/admin/verifica'); } catch (e) { user = prev; throw e; }\n      lsSet('ccv_user', JSON.stringify(user)" +
+  ");\n    } else {\n      var pin = $('pinInput').value;\n      var res = await api('/api/entra', { nick: nick, " +
+  "pin: pin });\n      user = { nick: res.nick, pin: pin };\n      lsSet('ccv_user', JSON.stringify(user));\n    " +
+  "}\n    aggiornaUIUtente();\n    chiudiModal('userModal');\n    toast('Benvenuto, ' + user.nick + '!');\n    if" +
+  " (currentScorcioId) apriScorcioDati(currentScorcioId);\n    else caricaLista();\n    if (pendingAfterLogin) { " +
+  "var fn = pendingAfterLogin; pendingAfterLogin = null; fn(); }\n  } catch (e) { toast(e.message); }\n  btn.disa" +
+  "bled = false;\n}\nfunction esci() {\n  user = null; lsDel('ccv_user'); aggiornaUIUtente(); chiudiModal('userMo" +
+  "dal');\n  if (currentScorcioId) apriScorcioDati(currentScorcioId); else caricaLista();\n}\n\n/* ---------- FIN" +
+  "ESTRE ---------- */\nfunction apriModal(id) { $(id).classList.add('aperto'); }\nfunction chiudiModal(id) { $(i" +
+  "d).classList.remove('aperto'); }\ndocument.addEventListener('keydown', function (e) {\n  if (e.key === 'Escape" +
+  "') ['infoModal', 'condividiModal', 'userModal', 'scorcioModal', 'segnalatiModal', 'stanzaModal', 'scrivimiModa" +
+  "l'].forEach(chiudiModal);\n});\n\n/* ---------- CONDIVISIONE ---------- */\nfunction linkApp() { return locati" +
+  "on.origin + '/'; }\nvar TESTO_SHARE = '💬 Entra in Camere con vista, la community di App Utili PRO Gratis: senz" +
+  "a algoritmi, senza pubblicità, senza registrazione!';\nfunction apriCondivisione() {\n  $('btnWhatsApp').href " +
+  "= 'https://api.whatsapp.com/send?text=' + encodeURIComponent(TESTO_SHARE + ' ' + linkApp());\n  $('copyFeedbac" +
+  "k').style.display = 'none';\n  apriModal('condividiModal');\n}\nasync function condividiNativo() {\n  var d = " +
+  "{ title: 'Camere con vista', text: TESTO_SHARE, url: linkApp() };\n  if (navigator.share) { try { await naviga" +
+  "tor.share(d); } catch (e) {} } else copiaLink();\n}\nfunction copiaLink() {\n  var fb = $('copyFeedback');\n  " +
+  "function fallback() {\n    var t = document.createElement('textarea'); t.value = linkApp(); t.style.position =" +
+  " 'fixed'; t.style.opacity = '0';\n    document.body.appendChild(t); t.focus(); t.select();\n    try { document" +
+  ".execCommand('copy'); fb.style.display = 'block'; } catch (e) { alert('Copia questo link: ' + linkApp()); }\n " +
+  "   document.body.removeChild(t);\n  }\n  if (navigator.clipboard && navigator.clipboard.writeText) {\n    navi" +
+  "gator.clipboard.writeText(linkApp()).then(function () { fb.style.display = 'block'; }).catch(fallback);\n  } e" +
+  "lse fallback();\n}\n\n/* ---------- INSTALLAZIONE ---------- */\nwindow.addEventListener('beforeinstallprompt'" +
+  ", function (e) {\n  e.preventDefault(); deferredPrompt = e; $('installBtn').style.display = 'inline-block';\n}" +
+  ");\nwindow.addEventListener('appinstalled', function () { $('installBtn').style.display = 'none'; deferredProm" +
+  "pt = null; });\nasync function installaApp() {\n  if (!deferredPrompt) return;\n  deferredPrompt.prompt();\n  " +
+  "try { await deferredPrompt.userChoice; } catch (e) {}\n  deferredPrompt = null; $('installBtn').style.display " +
+  "= 'none';\n}\nif ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serv" +
+  "iceWorker.register('/sw.js').catch(function () {}); }); }\n\n/* ---------- STRUTTURA E CAMERE ---------- */\nf" +
+  "unction trovaCamera(id) { for (var i = 0; i < struttura.length; i++) if (struttura[i].id === id) return strutt" +
+  "ura[i]; return null; }\nfunction trovaVista(cam, vid) { if (!cam) return null; for (var i = 0; i < cam.viste.l" +
+  "ength; i++) if (cam.viste[i].id === vid) return cam.viste[i]; return null; }\nfunction nomeLuogo(camId, vId) {" +
+  "\n  var c = trovaCamera(camId); if (!c) return '';\n  var v = trovaVista(c, vId);\n  return c.icona + ' ' + c." +
+  "nome + (v ? ' › ' + v.nome : '');\n}\nasync function caricaStruttura() {\n  try {\n    var d = await api('/api" +
+  "/struttura');\n    struttura = d.camere; conteggi = d.conteggi || {};\n  } catch (e) { toast(e.message); }\n}\n" +
+  "function conta(camId, vId) {\n  var tot = 0;\n  for (var k in conteggi) {\n    var p = k.split('|');\n    if (" +
+  "p[0] === camId && (!vId || p[1] === vId)) tot += conteggi[k];\n  }\n  return tot;\n}\nfunction renderCamere() " +
+  "{\n  var c = $('camereScroll'); c.innerHTML = '';\n  struttura.forEach(function (cam) {\n    var b = document." +
+  "createElement('button');\n    b.type = 'button';\n    b.className = 'camera-pill' + (selCamera === cam.id ? ' " +
+  "active' : '');\n    b.innerHTML = '<span>' + esc(cam.icona) + '</span><span>' + esc(cam.nome) + '</span>';\n  " +
+  "  b.onclick = function () { location.hash = (selCamera === cam.id) ? '#/' : '#/c/' + cam.id; };\n    c.appendC" +
+  "hild(b);\n  });\n  if (user && user.admin) {\n    var plus = document.createElement('button');\n    plus.type " +
+  "= 'button'; plus.className = 'camera-pill'; plus.title = 'Nuova stanza';\n    plus.innerHTML = '<span>➕</span>" +
+  "<span>Nuova</span>';\n    plus.onclick = apriNuovaStanza;\n    c.appendChild(plus);\n  }\n  setTimeout(aggiorn" +
+  "aIndicatoreScroll, 60);\n}\nfunction aggiornaIndicatoreScroll() {\n  var el = $('camereScroll'), hint = $('scr" +
+  "ollHint'), tip = $('scrollTip');\n  if (!el || !hint) return;\n  var max = el.scrollWidth - el.clientWidth;\n " +
+  " if (max <= 8 || el.scrollLeft >= max - 10) { hint.classList.add('hidden'); tip.style.opacity = '0'; }\n  else" +
+  " { hint.classList.remove('hidden'); tip.style.opacity = '1'; }\n}\nfunction scorriCamereDestra() { $('camereSc" +
+  "roll').scrollBy({ left: 200, behavior: 'smooth' }); }\nwindow.addEventListener('resize', aggiornaIndicatoreScr" +
+  "oll);\n\nfunction renderViste() {\n  var cam = trovaCamera(selCamera), panel = $('vistePanel');\n  if (!cam) {" +
+  " panel.style.display = 'none'; $('notaCamera').innerHTML = ''; return; }\n  panel.style.display = 'block';\n  " +
+  "$('visteTitle').textContent = 'Viste nella camera \"' + cam.nome + '\"';\n  var g = $('visteGrid'); g.innerHTM" +
+  "L = '';\n  var all = document.createElement('button');\n  all.type = 'button'; all.className = 'vista-btn' + (" +
+  "!selVista ? ' active' : '');\n  all.innerHTML = '<span>Tutte le viste</span><span class=\"vista-count\">' + co" +
+  "nta(cam.id) + '</span>';\n  all.onclick = function () { location.hash = '#/c/' + cam.id; };\n  g.appendChild(a" +
+  "ll);\n  cam.viste.forEach(function (v) {\n    var b = document.createElement('button');\n    b.type = 'button'" +
+  "; b.className = 'vista-btn' + (selVista === v.id ? ' active' : '');\n    b.innerHTML = '<span>' + esc(v.nome) " +
+  "+ '</span><span class=\"vista-count\">' + conta(cam.id, v.id) + '</span>';\n    b.onclick = function () { loca" +
+  "tion.hash = '#/c/' + cam.id + '/' + v.id; };\n    g.appendChild(b);\n  });\n  var nota = '';\n  if (cam.id ===" +
+  " 'libera') {\n    nota = '<div class=\"nota-camera\"><strong>📜 Regole della casa</strong><ol>' +\n      '<li>R" +
+  "ispetto: niente insulti o attacchi alle persone.</li>' +\n      '<li>Niente razzismo né incitamento all\\'odio" +
+  ".</li>' +\n      '<li>Niente pornografia.</li>' +\n      '<li>Niente dati personali di privati: telefono, indi" +
+  "rizzo di casa, dati di altre persone.</li>' +\n      '<li>I messaggi non adatti vengono cancellati.</li></ol><" +
+  "/div>';\n  } else if (cam.id === 'ambulanze') {\n    nota = '<div class=\"nota-camera\">🚨 Per un\\'emergenza c" +
+  "hiama il <strong>112</strong>: qui non si risponde alle urgenze.</div>';\n  }\n  if (user && user.admin && con" +
+  "ta(cam.id) === 0) {\n    nota += '<div class=\"nota-camera\"><button class=\"del-btn\" type=\"button\" onclick" +
+  "=\"eliminaStanza(\\'' + cam.id + '\\')\">🗑️ Elimina questa stanza (è vuota)</button></div>';\n  }\n  $('notaCa" +
+  "mera').innerHTML = nota;\n}\nvar W3K = 'd26766e4-57d2-4940-b066-4f862fdf3587';\nfunction apriScrivimi() {\n  $" +
+  "('frmScrivimi').style.display = 'block'; $('smOk').style.display = 'none'; $('smErr').style.display = 'none';\n" +
+  "  $('smMsg').value = ''; $('smContact').value = '';\n  apriModal('scrivimiModal');\n}\nfunction inviaScrivimi(" +
+  "e) {\n  e.preventDefault();\n  if ($('smBot').value) return false;\n  var m = $('smMsg').value.trim(); if (!m)" +
+  " return false;\n  var b = $('smBtn'); b.disabled = true; b.textContent = 'Invio...'; $('smErr').style.display " +
+  "= 'none';\n  fetch('https://api.web3forms.com/submit', {\n    method: 'POST', headers: { 'Content-Type': 'appl" +
+  "ication/json', Accept: 'application/json' },\n    body: JSON.stringify({ access_key: W3K, subject: 'Scrivimi -" +
+  " Camere con vista', from_name: 'Camere con vista', app: 'Camere con vista', message: m, contatto: $('smContact" +
+  "').value.trim() || '(non lasciato)' })\n  }).then(function (r) { return r.json(); }).then(function (j) {\n    " +
+  "if (j && j.success) { $('frmScrivimi').style.display = 'none'; $('smOk').style.display = 'block'; } else throw" +
+  " 0;\n  }).catch(function () { $('smErr').style.display = 'block'; }).then(function () { b.disabled = false; b." +
+  "textContent = 'Invia'; });\n  return false;\n}\nfunction apriNuovaStanza() {\n  if (!(user && user.admin)) ret" +
+  "urn;\n  $('stanzaNome').value = ''; $('stanzaIcona').value = '';\n  apriModal('stanzaModal');\n  setTimeout(fu" +
+  "nction () { $('stanzaNome').focus(); }, 80);\n}\nasync function creaStanza() {\n  var nome = $('stanzaNome').v" +
+  "alue.trim();\n  if (nome.length < 2) { toast('Scrivi il nome della stanza.'); return; }\n  var b = $('stanzaBt" +
+  "n'); b.disabled = true;\n  try {\n    var r = await api('/api/admin/stanza/nuova', { nome: nome, icona: $('sta" +
+  "nzaIcona').value.trim() });\n    chiudiModal('stanzaModal');\n    await caricaStruttura(); renderCamere();\n  " +
+  "  toast('Stanza creata ✅');\n    location.hash = '#/c/' + r.id;\n  } catch (e) { toast(e.message); }\n  b.disa" +
+  "bled = false;\n}\nasync function eliminaStanza(id) {\n  var cam = trovaCamera(id);\n  if (!cam || !confirm('Vu" +
+  "oi eliminare la stanza \"' + cam.nome + '\"?')) return;\n  try {\n    await api('/api/admin/stanza/elimina', {" +
+  " id: id });\n    await caricaStruttura(); vaiHome(); renderCamere();\n    toast('Stanza eliminata');\n  } catc" +
+  "h (e) { toast(e.message); }\n}\n\n/* ---------- NAVIGAZIONE ---------- */\nfunction vaiHome() { location.hash " +
+  "= '#/'; }\nfunction indietro() {\n  if (navCount > 0) history.back();\n  else if (currentScorcioId && window._" +
+  "scorcioCorrente) {\n    var s = window._scorcioCorrente; location.hash = '#/c/' + s.camera + '/' + s.vista;\n " +
+  " } else vaiHome();\n}\nwindow.addEventListener('hashchange', function () { navCount++; onRoute(); });\n\nasync" +
+  " function onRoute() {\n  var h = location.hash || '#/';\n  var m;\n  selCamera = null; selVista = null;\n  if " +
+  "((m = h.match(/^#\\/s\\/(\\d+)$/))) {\n    currentScorcioId = parseInt(m[1], 10);\n    $('homeView').style.dis" +
+  "play = 'none'; $('threadView').style.display = 'block';\n    window.scrollTo(0, 0);\n    apriScorcioDati(curre" +
+  "ntScorcioId);\n    return;\n  }\n  currentScorcioId = null;\n  if ((m = h.match(/^#\\/c\\/([a-z0-9-]+)(?:\\/([" +
+  "a-z0-9-]+))?$/))) {\n    if (trovaCamera(m[1])) {\n      selCamera = m[1];\n      if (m[2] && trovaVista(trova" +
+  "Camera(m[1]), m[2])) selVista = m[2];\n    }\n  }\n  $('threadView').style.display = 'none'; $('homeView').sty" +
+  "le.display = 'block';\n  renderCamere(); renderViste();\n  caricaLista();\n}\n\n/* ---------- LISTA SCORCI ---" +
+  "------- */\nfunction ricercaDifferita() { clearTimeout(timerRicerca); timerRicerca = setTimeout(caricaLista, 2" +
+  "80); }\nasync function caricaLista() {\n  var list = $('scorciList');\n  var q = $('searchInput').value.trim()" +
+  ";\n  $('listaTitolo').textContent = q ? 'Risultati della ricerca' : (selCamera ? '' : 'Ultimi scorci');\n  lis" +
+  "t.innerHTML = '<div class=\"loading\">Caricamento…</div>';\n  try {\n    var url = '/api/scorci?camera=' + enc" +
+  "odeURIComponent(selCamera || '') + '&vista=' + encodeURIComponent(selVista || '') + '&q=' + encodeURIComponent" +
+  "(q);\n    var d = await api(url);\n    list.innerHTML = '';\n    if (!d.scorci.length) {\n      list.innerHTML" +
+  " = '<div class=\"empty-state\">Nessuno scorcio trovato qui.<br>Apri tu il primo con il pulsante <strong>+ Apri" +
+  " scorcio</strong>!</div>';\n      return;\n    }\n    d.scorci.forEach(function (s) {\n      var card = docume" +
+  "nt.createElement('div');\n      card.className = 'scorcio-card';\n      card.onclick = function () { location." +
+  "hash = '#/s/' + s.id; };\n      var prev = s.ult_testo ? esc((s.ult_autore || '') + ': ' + s.ult_testo) : '';\n" +
+  "      var del = (user && user.admin) ? '<button class=\"del-btn\" type=\"button\" onclick=\"eliminaScorcio(eve" +
+  "nt,' + s.id + ')\">🗑️ Elimina</button>' : '';\n      card.innerHTML =\n        '<div class=\"scorcio-meta\"><s" +
+  "pan class=\"badge-loc\">' + esc(nomeLuogo(s.camera, s.vista)) + '</span><span>' + esc(fmt(s.ultimo)) + '</span" +
+  "></div>' +\n        '<div class=\"scorcio-title\">' + esc(s.titolo) + '</div>' +\n        '<div class=\"scorci" +
+  "o-preview\">' + prev + '</div>' +\n        '<div class=\"scorcio-footer\"><span>💬 ' + s.n + (s.n === 1 ? ' mes" +
+  "saggio' : ' messaggi') + '</span>' + del + '</div>';\n      list.appendChild(card);\n    });\n  } catch (e) {\n" +
+  "    list.innerHTML = '<div class=\"empty-state\">' + esc(e.message) + '</div>';\n  }\n}\n\n/* ---------- SCORC" +
+  "IO ---------- */\nasync function apriScorcioDati(id) {\n  var head = $('threadHeader'), ml = $('messagesList')" +
+  ";\n  try {\n    var d = await api('/api/scorcio?id=' + id);\n    if (id !== currentScorcioId) return;\n    win" +
+  "dow._scorcioCorrente = d.scorcio;\n    head.innerHTML =\n      '<div class=\"scorcio-meta\" style=\"margin-bot" +
+  "tom:0;\"><span class=\"badge-loc\">' + esc(nomeLuogo(d.scorcio.camera, d.scorcio.vista)) + '</span>' +\n      " +
+  "'<span>Aperto da <strong>' + esc(d.scorcio.autore) + '</strong></span></div>' +\n      '<div class=\"thread-ti" +
+  "tle\">' + esc(d.scorcio.titolo) + '</div>';\n    var votati = [];\n    try { votati = JSON.parse(lsGet('ccv_vo" +
+  "tati') || '[]'); } catch (e) {}\n    ml.innerHTML = '';\n    d.messaggi.forEach(function (m) {\n      var vote" +
+  "d = votati.indexOf(m.id) !== -1;\n      var owner = m.autore === 'Cosimo' ? ' <span class=\"owner-badge\" titl" +
+  "e=\"Creatore della community\">✔</span>' : '';\n      var del = (user && user.admin) ? '<button class=\"del-bt" +
+  "n\" type=\"button\" onclick=\"eliminaMessaggio(' + m.id + ')\">🗑️ Elimina' + (m.segnalato ? ' (🚩' + m.segnalat" +
+  "o + ')' : '') + '</button>' : '';\n      var div = document.createElement('div');\n      div.className = 'msg-" +
+  "card';\n      div.innerHTML =\n        '<div class=\"msg-top\"><span class=\"msg-author\">' + esc(m.autore) + " +
+  "owner + '</span><span class=\"msg-time\">' + esc(fmt(m.creato)) + '</span></div>' +\n        '<div class=\"msg" +
+  "-body\">' + esc(m.testo) + '</div>' +\n        '<div class=\"msg-actions\">' +\n        '<button class=\"act-b" +
+  "tn' + (voted ? ' voted' : '') + '\" type=\"button\" onclick=\"votaUtile(' + m.id + ')\">✨ Utile (' + m.utile +" +
+  " ')</button>' +\n        '<button class=\"act-btn report\" type=\"button\" onclick=\"segnala(' + m.id + ')\">🚩" +
+  " Segnala</button>' + del + '</div>';\n      ml.appendChild(div);\n    });\n  } catch (e) {\n    head.innerHTML" +
+  " = '<div class=\"empty-state\">' + esc(e.message) + '</div>'; ml.innerHTML = '';\n  }\n}\nfunction richiediLog" +
+  "in(fn) { pendingAfterLogin = fn; apriModalUtente(); }\n\nasync function inviaMessaggio() {\n  if (!user) { ric" +
+  "hiediLogin(inviaMessaggio); return; }\n  var testo = $('replyInput').value.trim();\n  if (!testo) return;\n  v" +
+  "ar b = $('sendBtn'); b.disabled = true;\n  try {\n    var body = credenziali(); body.scorcio = currentScorcioI" +
+  "d; body.testo = testo;\n    await api('/api/messaggio/nuovo', body);\n    $('replyInput').value = '';\n    awa" +
+  "it apriScorcioDati(currentScorcioId);\n    aggiornaConteggi();\n  } catch (e) { toast(e.message); }\n  b.disab" +
+  "led = false;\n}\nasync function votaUtile(id) {\n  if (!user) { richiediLogin(function () { votaUtile(id); });" +
+  " return; }\n  var votati = [];\n  try { votati = JSON.parse(lsGet('ccv_votati') || '[]'); } catch (e) {}\n  if" +
+  " (votati.indexOf(id) !== -1) { toast('Hai già votato questo messaggio.'); return; }\n  try {\n    var body = c" +
+  "redenziali(); body.msg = id;\n    await api('/api/utile', body);\n    votati.push(id); lsSet('ccv_votati', JSO" +
+  "N.stringify(votati));\n    apriScorcioDati(currentScorcioId);\n  } catch (e) { toast(e.message); }\n}\nasync f" +
+  "unction segnala(id) {\n  if (!confirm('Vuoi segnalare questo messaggio?')) return;\n  try { await api('/api/se" +
+  "gnala', { msg: id }); toast('Grazie, ho ricevuto la segnalazione.'); } catch (e) { toast(e.message); }\n}\n\n/" +
+  "* ---------- NUOVO SCORCIO ---------- */\nfunction apriModalNuovoScorcio() {\n  if (!user) { richiediLogin(apr" +
+  "iModalNuovoScorcio); return; }\n  var sc = $('selCamera'); sc.innerHTML = '';\n  struttura.forEach(function (c" +
+  ") {\n    var o = document.createElement('option'); o.value = c.id; o.textContent = c.icona + ' ' + c.nome;\n  " +
+  "  if (c.id === selCamera) o.selected = true; sc.appendChild(o);\n  });\n  aggiornaSelVista();\n  $('titoloInpu" +
+  "t').value = ''; $('primoInput').value = '';\n  apriModal('scorcioModal');\n}\nfunction aggiornaSelVista() {\n " +
+  " var cam = trovaCamera($('selCamera').value), sv = $('selVista'); sv.innerHTML = '';\n  if (!cam) return;\n  c" +
+  "am.viste.forEach(function (v) {\n    var o = document.createElement('option'); o.value = v.id; o.textContent =" +
+  " v.nome;\n    if (v.id === selVista) o.selected = true; sv.appendChild(o);\n  });\n}\nasync function creaScorc" +
+  "io() {\n  var titolo = $('titoloInput').value.trim(), testo = $('primoInput').value.trim();\n  if (!titolo || " +
+  "!testo) { toast('Inserisci sia il titolo sia il primo messaggio.'); return; }\n  var b = $('pubBtn'); b.disabl" +
+  "ed = true;\n  try {\n    var body = credenziali();\n    body.camera = $('selCamera').value; body.vista = $('se" +
+  "lVista').value; body.titolo = titolo; body.testo = testo;\n    var r = await api('/api/scorcio/nuovo', body);\n" +
+  "    chiudiModal('scorcioModal');\n    aggiornaConteggi();\n    location.hash = '#/s/' + r.id;\n  } catch (e) {" +
+  " toast(e.message); }\n  b.disabled = false;\n}\nasync function aggiornaConteggi() {\n  try { var d = await api" +
+  "('/api/struttura'); conteggi = d.conteggi || {}; if (!currentScorcioId) renderViste(); } catch (e) {}\n}\n\n/*" +
+  " ---------- ADMIN ---------- */\nasync function eliminaScorcio(ev, id) {\n  ev.stopPropagation();\n  if (!conf" +
+  "irm('Vuoi eliminare definitivamente questo scorcio?')) return;\n  try { await api('/api/admin/scorcio/elimina'" +
+  ", { id: id }); toast('Scorcio eliminato.'); aggiornaConteggi(); caricaLista(); aggiornaSegnalati(); } catch (e" +
+  ") { toast(e.message); }\n}\nasync function eliminaMessaggio(id) {\n  if (!confirm('Vuoi eliminare questo messa" +
+  "ggio?')) return;\n  try {\n    var r = await api('/api/admin/messaggio/elimina', { id: id });\n    aggiornaCon" +
+  "teggi(); aggiornaSegnalati();\n    if (r.scorcioEliminato) vaiHome(); else apriScorcioDati(currentScorcioId);\n" +
+  "  } catch (e) { toast(e.message); }\n}\nasync function aggiornaSegnalati() {\n  if (!(user && user.admin)) ret" +
+  "urn;\n  try { var d = await api('/api/admin/segnalati'); $('nSegnalati').textContent = d.messaggi.length ? '('" +
+  " + d.messaggi.length + ')' : ''; } catch (e) {}\n}\nasync function apriSegnalati() {\n  var box = $('segnalati" +
+  "List'); box.innerHTML = '<div class=\"loading\">Caricamento…</div>';\n  apriModal('segnalatiModal');\n  try {\n" +
+  "    var d = await api('/api/admin/segnalati');\n    if (!d.messaggi.length) { box.innerHTML = '<p>Nessun messa" +
+  "ggio segnalato. 🎉</p>'; return; }\n    box.innerHTML = '';\n    d.messaggi.forEach(function (m) {\n      var d" +
+  "iv = document.createElement('div'); div.className = 'report-item';\n      div.innerHTML = '<div class=\"rt\">🚩" +
+  " ' + m.segnalato + ' · ' + esc(m.autore) + ' · ' + esc(m.titolo) + '</div>' +\n        '<div class=\"rb\">' + " +
+  "esc(m.testo) + '</div>' +\n        '<div class=\"report-actions\">' +\n        '<button class=\"btn-ghost\" ty" +
+  "pe=\"button\" onclick=\"chiudiModal(\\'segnalatiModal\\');location.hash=\\'#/s/' + m.scorcio_id + '\\'\">Apri<" +
+  "/button>' +\n        '<button class=\"btn-ghost\" type=\"button\" onclick=\"ignoraSegnalazione(' + m.id + ')\"" +
+  ">Ignora</button>' +\n        '<button class=\"del-btn\" type=\"button\" onclick=\"eliminaDaSegnalati(' + m.id " +
+  "+ ')\">🗑️ Elimina</button></div>';\n      box.appendChild(div);\n    });\n  } catch (e) { box.innerHTML = '<p>" +
+  "' + esc(e.message) + '</p>'; }\n}\nasync function ignoraSegnalazione(id) { try { await api('/api/admin/segnala" +
+  "zione/azzera', { id: id }); apriSegnalati(); aggiornaSegnalati(); } catch (e) { toast(e.message); } }\nasync f" +
+  "unction eliminaDaSegnalati(id) {\n  if (!confirm('Vuoi eliminare questo messaggio?')) return;\n  try { await a" +
+  "pi('/api/admin/messaggio/elimina', { id: id }); apriSegnalati(); aggiornaSegnalati(); aggiornaConteggi(); } ca" +
+  "tch (e) { toast(e.message); }\n}\nasync function scaricaBackup() {\n  try {\n    var d = await api('/api/admin" +
+  "/backup');\n    var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });\n    var url " +
+  "= URL.createObjectURL(blob); var a = document.createElement('a');\n    a.href = url; a.download = 'backup-came" +
+  "re-con-vista-' + new Date().toISOString().slice(0, 10) + '.json';\n    document.body.appendChild(a); a.click()" +
+  "; document.body.removeChild(a); URL.revokeObjectURL(url);\n  } catch (e) { toast(e.message); }\n}\n\n/* ------" +
+  "---- AVVIO ---------- */\n(async function avvio() {\n  caricaUtente();\n  await caricaStruttura();\n  renderCa" +
+  "mere();\n  onRoute();\n})();\n</script>\n</body>\n</html>\n"
 );
 const ASSETS = {
   "logo": (
@@ -1075,7 +1107,7 @@ function png(nome) {
   return new Response(PNG_CACHE[nome], { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' } });
 }
 const SEC = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'DENY'
